@@ -5,3 +5,4 @@ __pycache__/
 *.pyc
 infra/*.outputs.json
 infra/.db-password
+.DS_Store
