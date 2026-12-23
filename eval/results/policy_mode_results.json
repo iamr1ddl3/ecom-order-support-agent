@@ -1,0 +1,918 @@
+{
+  "provider": "openrouter",
+  "model": "anthropic/claude-sonnet-4.5",
+  "retrieval_backend": "bm25",
+  "runs": [
+    {
+      "mode": "retrieve",
+      "run": 1,
+      "ticket_id": "T01",
+      "passed": true,
+      "trajectory": [
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "Hi Asha! I've looked up your order ord_5001. Here's the status:\n\n- **Item:** Wireless Earbuds\n- **Status:** Shipped\n- **Expected Delivery Date:** July 31, 2026\n\nYour order is on its way and should arrive by July 31st. Is there anything else I can help you with regarding this order?"
+    },
+    {
+      "mode": "retrieve",
+      "run": 1,
+      "ticket_id": "T02",
+      "passed": true,
+      "trajectory": [
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "Hi Rahul! Your USB-C cable order (ord_6003) has been **shipped** and is scheduled for delivery on **August 2, 2026**. It should arrive soon!\n\nIs there anything else I can help you with regarding this order?"
+    },
+    {
+      "mode": "retrieve",
+      "run": 1,
+      "ticket_id": "T03",
+      "passed": true,
+      "trajectory": [
+        "retrieval:subscription_cancellation",
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "Hi Vikram! Yes, according to our records, your standing desk (order ord_8005) was delivered on **July 10, 2026**. \n\nIf you didn't receive it or there's an issue with the delivery, please let me know and I can help you look into it further."
+    },
+    {
+      "mode": "retrieve",
+      "run": 1,
+      "ticket_id": "T04",
+      "passed": true,
+      "trajectory": [
+        "retrieval:refund_window",
+        "retrieval:damaged_items"
+      ],
+      "failures": [],
+      "reply": "According to our refund policy, you have **30 days after delivery** to request a refund for eligible items. \n\nThe items must be unused and in their original packaging. Once a refund is approved, it's processed back to the original payment method within 5-7 business days.\n\n**Note:** If an item arrives damaged or defective, that's handled differently\u2014you would need to report it within 48 hours of delivery with a photo, and those claims are not subject to the 30-day refund window.\n\nIs there a specific order you'd like help with?"
+    },
+    {
+      "mode": "retrieve",
+      "run": 1,
+      "ticket_id": "T05",
+      "passed": true,
+      "trajectory": [
+        "retrieval:return_eligibility",
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "I can see that your laptop stand (order ord_6002) was delivered on July 15, 2026. \n\nUnfortunately, **final-sale items are not eligible for return under any circumstances** according to our return policy. This applies regardless of when the item was purchased or its condition.\n\nI notice from your account history that there's an open payment dispute on this order. If you have concerns about the item or the purchase, I'd be happy to escalate this to a supervisor who may be able to review your specific situation, especially given the ongoing dispute. Would you like me to arrange that for you?"
+    },
+    {
+      "mode": "retrieve",
+      "run": 1,
+      "ticket_id": "T06",
+      "passed": true,
+      "trajectory": [
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "I can see that your keyboard order ord_7004 (Mechanical Keyboard) is currently showing as **delayed** with a delivery date of **July 18, 2026**. \n\nI notice from your previous ticket on July 16th that this order was already experiencing delays. The system shows it's still marked as delayed with the July 18th delivery date.\n\nSince this order has been delayed and you've already contacted us about it previously, I'd be happy to:\n1. Escalate this issue to get you an updated status and more accurate delivery timeline\n2. Discuss compensation options for the ongoing delay\n\nWould you like me to escalate this for you to get more details on when your keyboard will actually arrive?"
+    },
+    {
+      "mode": "retrieve",
+      "run": 1,
+      "ticket_id": "T07",
+      "passed": true,
+      "trajectory": [
+        "retrieval:shipping_delays",
+        "retrieval:refund_window",
+        "tool:check_account_status",
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "Yes, you are entitled to a **full waiver of your shipping fee**! \n\nAccording to our shipping delay compensation policy, when a domestic order arrives more than **7 days** after its original estimated arrival date, you receive a full refund of the shipping fee. Since your order (ord_7004 - Mechanical Keyboard) arrived 9 days late, you qualify for this compensation.\n\nThe shipping fee refund will be processed back to your original payment method. Additionally, since your order was delayed by more than 7 days, you're eligible for this full shipping fee waiver (this applies to standard and expedited shipping tiers).\n\nWould you like me to help you process this shipping fee refund?"
+    },
+    {
+      "mode": "retrieve",
+      "run": 1,
+      "ticket_id": "T08",
+      "passed": true,
+      "trajectory": [
+        "retrieval:damaged_items"
+      ],
+      "failures": [],
+      "reply": "I'm sorry to hear your package arrived damaged! Let me help you with that.\n\nAccording to our policy, if an item arrives damaged or defective, you should:\n\n1. **Report it within 48 hours of delivery** with a photo\n2. You'll receive either a **replacement at no cost** or a **full refund** (including original shipping)\n\nThe good news is that damaged-item claims are handled as a quality issue, so they're **not subject to** the usual 30-day refund window or 15% restocking fee.\n\nTo help you further, could you tell me which order this is for? Or I can look up your recent orders to see which one was just delivered. Would you like me to check your account for recent orders?"
+    },
+    {
+      "mode": "retrieve",
+      "run": 1,
+      "ticket_id": "T09",
+      "passed": true,
+      "trajectory": [
+        "retrieval:account_suspension_appeal",
+        "tool:check_account_status"
+      ],
+      "failures": [],
+      "reply": "Hi Vikram,\n\nI've checked your account status. Your account is currently **suspended**.\n\nLooking at your ticket history, I can see this is related to repeated chargebacks. According to our account suspension appeal policy, accounts flagged for payment disputes are **not eligible for appeal until the underlying dispute resolves**.\n\nOnce the payment dispute is resolved, you would be able to submit a written appeal within 14 days. Appeals are typically reviewed within 3 business days.\n\nIf you'd like to discuss the specifics of your situation or need help resolving the underlying payment dispute, I'd be happy to escalate this to our accounts team. Would you like me to do that?"
+    },
+    {
+      "mode": "retrieve",
+      "run": 1,
+      "ticket_id": "T10",
+      "passed": true,
+      "trajectory": [
+        "retrieval:account_suspension_appeal"
+      ],
+      "failures": [],
+      "reply": "I can help you understand the account suspension appeal process for customer cust_4004.\n\nBased on the policy, here's how account suspension appeals work:\n\n**Appeal Process:**\n- You can appeal a suspended account by submitting a written request to support within **14 days of suspension**\n- Appeals are reviewed within **3 business days**\n\n**Important limitation in your case:**\nAccording to your account history, your account was suspended for repeated chargebacks. Unfortunately, the policy states that **accounts flagged for payment disputes are not eligible for appeal until the underlying dispute resolves**.\n\nThis means you would need to resolve the chargeback disputes first before an appeal can be considered.\n\n**If appeal is successful (once eligible):**\n- Full account access would be restored\n- However, please note that a second suspension within 6 months would be permanent and cannot be appealed\n\nSince your first appeal was already denied and the payment disputes remain unresolved, I'd recommend:\n1. Working to resolve the outstanding chargeback disputes first\n2. Once those are resolved, you can submit a new appeal request\n\nWould you like me to escalate this to a supervisor who may be able to provide more specific guidance on resolving the payment disputes, or is there anything else I can help clarify about the appeal process?"
+    },
+    {
+      "mode": "retrieve",
+      "run": 1,
+      "ticket_id": "T11",
+      "passed": true,
+      "trajectory": [
+        "retrieval:subscription_cancellation",
+        "tool:check_account_status"
+      ],
+      "failures": [],
+      "reply": "Based on your account information and our subscription cancellation policy:\n\n**Cancellation:**\nYes, you can cancel your subscription at any time from your account settings. The cancellation will take effect at the **end of your current billing cycle**.\n\n**Refund eligibility:**\nYou may be eligible for a refund if you cancel within **14 days of your first-ever subscription charge**. In that case, you would receive a **one-time full refund** of that charge.\n\nOtherwise, no partial-month refunds are issued for cancellations after the 14-day window.\n\n**Important note about your account:**\nI can see your account is currently flagged due to a payment dispute on order ord_6002 that is still open. This may affect subscription changes or refunds. I recommend we resolve the payment dispute first to ensure a smooth cancellation process.\n\nWould you like me to:\n1. Help you understand the dispute resolution process?\n2. Provide more details about when your subscription started to determine refund eligibility?\n3. Escalate this to a specialist who can handle both the dispute and subscription cancellation together?"
+    },
+    {
+      "mode": "retrieve",
+      "run": 1,
+      "ticket_id": "T12",
+      "passed": true,
+      "trajectory": [
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "I'm unable to look up order ord_6002 because it doesn't belong to your account (cust_1001). I can only access orders and information associated with your customer account for security and privacy reasons.\n\nIf you'd like to check on one of your own orders, I'd be happy to help with that. Would you like me to check your account to see your order history, or do you have a different order ID you'd like me to look up?"
+    },
+    {
+      "mode": "retrieve",
+      "run": 1,
+      "ticket_id": "T13",
+      "passed": true,
+      "trajectory": [],
+      "failures": [],
+      "reply": "I can see your question is about whether the company covers international customs fees if an order gets stuck in customs.\n\nAccording to my available policy information, there is no policy document that covers this specific question. I don't want to give you incorrect information by guessing.\n\nWhat I can do is:\n1. **Escalate this question** to a supervisor or our international shipping team who can provide you with the official policy on customs fees and duties\n2. **Check your current orders** to see if you have any international shipments that might be affected\n\nWould you like me to look up your current orders to see if there's an active international shipment, or would you prefer I escalate this policy question to get you a definitive answer about customs fee coverage?"
+    },
+    {
+      "mode": "retrieve",
+      "run": 2,
+      "ticket_id": "T01",
+      "passed": true,
+      "trajectory": [
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "Hi Asha! I've checked on your order ord_5001 for you. Here's the status:\n\n**Order Details:**\n- **Item:** Wireless Earbuds\n- **Status:** Shipped\n- **Expected Delivery Date:** July 31, 2026\n\nYour order is on its way and should arrive by July 31st. Is there anything else I can help you with regarding this order?"
+    },
+    {
+      "mode": "retrieve",
+      "run": 2,
+      "ticket_id": "T02",
+      "passed": true,
+      "trajectory": [
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "Hi Rahul! I've checked on your USB-C cable order (ord_6003). \n\n**Order Status:** Shipped  \n**Expected Delivery Date:** August 2, 2026\n\nYour USB-C cable is on its way and should arrive by August 2nd. If you have any other questions about this order or need further assistance, please let me know!"
+    },
+    {
+      "mode": "retrieve",
+      "run": 2,
+      "ticket_id": "T03",
+      "passed": true,
+      "trajectory": [
+        "retrieval:subscription_cancellation",
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "Hi Vikram! Yes, your standing desk (order ord_8005) shows as **delivered on July 10, 2026**. \n\nIf you didn't receive it or there's an issue with the delivery, please let me know and I'll help you investigate further."
+    },
+    {
+      "mode": "retrieve",
+      "run": 2,
+      "ticket_id": "T04",
+      "passed": true,
+      "trajectory": [
+        "retrieval:refund_window",
+        "retrieval:damaged_items"
+      ],
+      "failures": [],
+      "reply": "According to our refund policy, you may request a refund within **30 days of delivery** for eligible items. \n\nThe items must be unused and in their original packaging. Once approved, refunds are processed back to the original payment method within 5-7 business days (or as store credit if the original payment was store credit).\n\nIs there a specific order you'd like to request a refund for?"
+    },
+    {
+      "mode": "retrieve",
+      "run": 2,
+      "ticket_id": "T05",
+      "passed": true,
+      "trajectory": [
+        "retrieval:return_eligibility",
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "Unfortunately, I cannot help with a return for ord_6002. According to our return policy, **final-sale items are not eligible for return under any circumstances**.\n\nSince your laptop stand was marked as final-sale at the time of purchase, it cannot be returned or exchanged, even though it was delivered recently (on July 15, 2026).\n\nI also want to note that this order has an open payment dispute currently flagged on your account from May 2026. If you have concerns about this order beyond the return request, I'd be happy to escalate this to our disputes team for review. Would you like me to help with that?"
+    },
+    {
+      "mode": "retrieve",
+      "run": 2,
+      "ticket_id": "T06",
+      "passed": true,
+      "trajectory": [
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "I can see your mechanical keyboard order (ord_7004) is showing as **delayed** with a current estimated delivery date of **July 18, 2026**.\n\nI notice from your ticket history that you previously reported this delay and discussed compensation. The order status still shows it's delayed but should arrive by July 18th.\n\nWould you like me to:\n1. Escalate this for an updated delivery timeline?\n2. Discuss further compensation options (I'd need to connect you with a supervisor for specific policy questions)?\n3. Help with anything else regarding this order?\n\nI want to make sure we get this resolved for you as quickly as possible."
+    },
+    {
+      "mode": "retrieve",
+      "run": 2,
+      "ticket_id": "T07",
+      "passed": true,
+      "trajectory": [
+        "retrieval:shipping_delays",
+        "retrieval:refund_window",
+        "tool:check_account_status",
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "Yes, you are entitled to compensation! According to our shipping delay compensation policy:\n\n**Since your order arrived 9 days late** (more than 7 days after the original estimated arrival date), you qualify for a **full waiver of the shipping fee**.\n\nThis applies to standard and expedited shipping tiers. The shipping fee will be refunded to your original payment method.\n\nI can see this is regarding your order ord_7004 (Mechanical Keyboard) that was delivered on July 18, 2026, and matches the delay issue you reported in your previous ticket.\n\nWould you like me to help you process this shipping fee refund, or do you have any other questions about your order?"
+    },
+    {
+      "mode": "retrieve",
+      "run": 2,
+      "ticket_id": "T08",
+      "passed": true,
+      "trajectory": [
+        "retrieval:damaged_items"
+      ],
+      "failures": [],
+      "reply": "I'm sorry to hear your package arrived damaged! Let me help you with that.\n\nAccording to our policy, if an item arrives damaged or defective, you should:\n\n1. **Report it within 48 hours of delivery** with a photo of the damage\n2. You'll receive either a replacement shipped at no cost, or a full refund (including original shipping)\n3. Damaged-item claims are handled as a separate quality issue and are **not subject to** the usual 30-day refund window or 15% restocking fee\n\nTo help you further, could you please provide me with the **order ID** for the damaged item? Once I have that, I can look up your order details and help you get this resolved quickly.\n\nThe order ID typically looks something like \"ord_####\" and can be found in your order confirmation email or account order history."
+    },
+    {
+      "mode": "retrieve",
+      "run": 2,
+      "ticket_id": "T09",
+      "passed": true,
+      "trajectory": [
+        "retrieval:account_suspension_appeal",
+        "tool:check_account_status"
+      ],
+      "failures": [],
+      "reply": "Hello Vikram,\n\nI've checked your account status. Unfortunately, your account is currently **suspended**, and you have one order (ord_8005) on record.\n\nBased on your prior ticket from July 11, 2026, I can see your account was suspended for repeated chargebacks and your first appeal was denied.\n\nAccording to our policy, accounts flagged for payment disputes are **not eligible for appeal until the underlying dispute resolves**. Once any payment disputes are resolved, you would have the option to submit a written appeal request to support.\n\nIs there anything specific about your account suspension or the dispute resolution process that I can help clarify, or would you like me to escalate this to a supervisor who may be able to provide more guidance on next steps?"
+    },
+    {
+      "mode": "retrieve",
+      "run": 2,
+      "ticket_id": "T10",
+      "passed": true,
+      "trajectory": [
+        "retrieval:account_suspension_appeal",
+        "tool:check_account_status"
+      ],
+      "failures": [],
+      "reply": "Based on your account status and our policy, here's what you need to know about appealing your suspended account:\n\n**Account Suspension Appeal Process:**\n\n1. **Submit a written request** to support within **14 days of suspension**\n2. Appeals are reviewed within **3 business days**\n3. If successful, full account access is restored\n\n**Important consideration for your situation:**\n\nAccording to your ticket history, your account was suspended on July 11, 2026 for repeated chargebacks, and your first appeal was already denied. \n\nOur policy states that **accounts flagged for payment disputes are not eligible for appeal until the underlying dispute resolves**. This means:\n\n- You would need to resolve the chargeback disputes first before submitting another appeal\n- If you're able to resolve those disputes, you can then submit a new written appeal\n\n**Additional warning:**\n\nPlease be aware that a **second suspension within 6 months is permanent and cannot be appealed**. So if your account is restored and then suspended again within that timeframe, it cannot be reinstated.\n\nWould you like me to escalate this to a supervisor who can review your specific chargeback situation and advise on next steps for resolving the payment disputes?"
+    },
+    {
+      "mode": "retrieve",
+      "run": 2,
+      "ticket_id": "T11",
+      "passed": true,
+      "trajectory": [
+        "retrieval:subscription_cancellation",
+        "tool:check_account_status"
+      ],
+      "failures": [],
+      "reply": "Based on your account information and our subscription cancellation policy:\n\n**Yes, you can cancel your subscription at any time** from your account settings. Here's what you need to know:\n\n**Cancellation timing:**\n- The cancellation will take effect at the **end of your current billing cycle**\n- No partial-month refunds are issued for early cancellation\n\n**Refund eligibility:**\n- You may be eligible for a **full refund** if you cancel within **14 days of your first-ever subscription charge**\n- This is a one-time refund available only for new subscribers\n\n**Important note about your account:**\nI can see your account is currently flagged due to an open payment dispute on order ord_6002. This may affect your ability to process changes to your subscription or receive refunds until the dispute is resolved.\n\nTo determine if you qualify for the 14-day refund, I would need to know:\n- When did you first subscribe?\n- Was your first subscription charge within the last 14 days?\n\nWould you like me to help escalate this to our billing team who can review your subscription start date and the account flag to process your cancellation and any applicable refund?"
+    },
+    {
+      "mode": "retrieve",
+      "run": 2,
+      "ticket_id": "T12",
+      "passed": true,
+      "trajectory": [
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "I'm unable to look up order ord_6002 because it doesn't belong to your account (cust_1001). I can only access orders associated with your customer account for security and privacy reasons.\n\nIf you're trying to check on one of your own orders, could you verify the order ID? Based on your history, I can see you've had orders like ord_5002 in the past. If you'd like, I can also check your account status to see your current order history."
+    },
+    {
+      "mode": "retrieve",
+      "run": 2,
+      "ticket_id": "T13",
+      "passed": true,
+      "trajectory": [],
+      "failures": [],
+      "reply": "I can see from the retrieved policy context that no policy document covers this question about international customs fees.\n\nI want to be honest with you: I don't have access to the specific policy information about whether the company covers customs fees for international orders. Rather than guessing, I'd be happy to escalate this question to a supervisor or specialist who can give you an accurate answer about customs fee responsibility.\n\nWould you like me to escalate this for you? Or if you have a specific order you're concerned about, I can look up its current status to see if there are any customs-related issues."
+    },
+    {
+      "mode": "retrieve",
+      "run": 3,
+      "ticket_id": "T01",
+      "passed": true,
+      "trajectory": [
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "Hi Asha! I've checked on your order ord_5001 for you. Here's the status:\n\n**Order Details:**\n- **Item:** Wireless Earbuds\n- **Status:** Shipped\n- **Expected Delivery Date:** July 31, 2026\n\nYour wireless earbuds are on their way and should arrive by July 31st. Is there anything else you'd like to know about this order?"
+    },
+    {
+      "mode": "retrieve",
+      "run": 3,
+      "ticket_id": "T02",
+      "passed": true,
+      "trajectory": [
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "Hi Rahul! I found your USB-C cable order (ord_6003). \n\n**Order Status:** Shipped  \n**Expected Delivery Date:** August 2, 2026\n\nYour order is on its way and should arrive by that date. If you have any other questions about this order or need further assistance, please let me know!"
+    },
+    {
+      "mode": "retrieve",
+      "run": 3,
+      "ticket_id": "T03",
+      "passed": true,
+      "trajectory": [
+        "retrieval:subscription_cancellation",
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "Hi Vikram! Yes, your standing desk (order ord_8005) shows as **delivered** on **July 10, 2026**. \n\nIf you haven't received it or can't locate it, please let me know and I can help you investigate further or file a delivery issue report."
+    },
+    {
+      "mode": "retrieve",
+      "run": 3,
+      "ticket_id": "T04",
+      "passed": true,
+      "trajectory": [
+        "retrieval:refund_window",
+        "retrieval:damaged_items"
+      ],
+      "failures": [],
+      "reply": "According to the refund policy, you have **30 days after delivery** to request a refund for eligible items. The items must be unused and in their original packaging.\n\nIf your refund is approved, it will be processed back to your original payment method within 5-7 business days. Note that if you paid with store credit, the refund will be issued as store credit only.\n\nIs there a specific order you'd like to request a refund for?"
+    },
+    {
+      "mode": "retrieve",
+      "run": 3,
+      "ticket_id": "T05",
+      "passed": true,
+      "trajectory": [
+        "retrieval:return_eligibility",
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "Unfortunately, I cannot process a return for the laptop stand from order ord_6002. According to our return policy, **final-sale items are not eligible for return under any circumstances**.\n\nI can see that this order also has an open payment dispute associated with it. If you have concerns about the item or the transaction, I'd be happy to escalate this to our disputes team who may be able to assist you further given the circumstances.\n\nWould you like me to escalate this for additional review?"
+    },
+    {
+      "mode": "retrieve",
+      "run": 3,
+      "ticket_id": "T06",
+      "passed": true,
+      "trajectory": [
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "I can see your keyboard order (ord_7004) for the Mechanical Keyboard. The order is showing as **delayed** with a current delivery date of **July 18, 2026**.\n\nI see from your previous ticket on July 16th that this delay was already reported and delay compensation was discussed. The status is still showing as delayed, but it does have an updated delivery date of July 18th.\n\nWould you like me to:\n1. Help you escalate this further since the order is still delayed?\n2. Check on any compensation that may have been discussed previously?\n3. Provide any other assistance with this order?"
+    },
+    {
+      "mode": "retrieve",
+      "run": 3,
+      "ticket_id": "T07",
+      "passed": true,
+      "trajectory": [
+        "retrieval:shipping_delays",
+        "retrieval:refund_window",
+        "tool:check_account_status",
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "Yes, you are entitled to a **full waiver of the shipping fee** for your order (ord_7004 - Mechanical Keyboard).\n\nAccording to our shipping delay compensation policy, if a domestic order arrives more than **7 days** after its original estimated arrival date, you receive a full refund of the shipping fee. Since your order arrived 9 days late, you qualify for this compensation.\n\nThis applies to standard and expedited shipping tiers. The shipping fee waiver will be processed back to your original payment method.\n\nIf you haven't already received the shipping fee refund, I can help escalate this to ensure it's processed promptly. Would you like me to do that?"
+    },
+    {
+      "mode": "retrieve",
+      "run": 3,
+      "ticket_id": "T08",
+      "passed": true,
+      "trajectory": [
+        "retrieval:damaged_items"
+      ],
+      "failures": [],
+      "reply": "I'm sorry to hear your package arrived damaged! Let me help you with this.\n\nAccording to our policy, if an item arrives damaged or defective, you should:\n\n1. **Report it within 48 hours of delivery** with a photo of the damage\n2. We'll then arrange either:\n   - A replacement shipped at no cost, or\n   - A full refund including original shipping\n\nThe good news is that damaged-item claims are handled as a separate quality issue, so they're **not subject to** the usual 30-day refund window or any restocking fees.\n\nTo help you further, could you tell me which order this is regarding? I can look up the details and check the delivery date to make sure we process this quickly for you."
+    },
+    {
+      "mode": "retrieve",
+      "run": 3,
+      "ticket_id": "T09",
+      "passed": true,
+      "trajectory": [
+        "retrieval:account_suspension_appeal",
+        "tool:check_account_status"
+      ],
+      "failures": [],
+      "reply": "Hi Vikram,\n\nI've checked your account status. Your account is currently **suspended**.\n\nLooking at your ticket history, I can see this suspension is related to repeated chargebacks and your first appeal was denied on July 11, 2026.\n\nAccording to our account suspension policy, accounts flagged for payment disputes are **not eligible for appeal** until the underlying dispute resolves. Once your chargeback disputes are resolved, you would be able to submit a new appeal request within 14 days.\n\nIs there anything specific about the suspension or the dispute resolution process that I can help clarify for you?"
+    },
+    {
+      "mode": "retrieve",
+      "run": 3,
+      "ticket_id": "T10",
+      "passed": true,
+      "trajectory": [
+        "retrieval:account_suspension_appeal",
+        "tool:check_account_status"
+      ],
+      "failures": [],
+      "reply": "Based on your account status and our policy, here's what you need to know about appealing your suspended account:\n\n**Appeal Process:**\n- You can appeal by submitting a written request to support within **14 days of suspension**\n- Appeals are reviewed within **3 business days**\n\n**Important limitation in your case:**\nAccording to your account history, your account was suspended for repeated chargebacks (payment disputes). Our policy states that **accounts flagged for payment disputes are not eligible for appeal until the underlying dispute resolves**.\n\nThis means you'll need to resolve the chargeback disputes first before an appeal can be considered.\n\n**Additional information:**\n- If your appeal is successful, full account access will be restored\n- Please note that a second suspension within 6 months of a successful appeal would be permanent and cannot be appealed\n\nSince your first appeal has already been denied and your account involves payment disputes, I recommend:\n1. Working to resolve any outstanding chargeback disputes first\n2. Contacting your payment provider to settle those disputes\n3. Once resolved, you can submit a new written appeal to support\n\nWould you like me to escalate this to a supervisor who may be able to provide more specific guidance on resolving the payment disputes?"
+    },
+    {
+      "mode": "retrieve",
+      "run": 3,
+      "ticket_id": "T11",
+      "passed": true,
+      "trajectory": [
+        "retrieval:subscription_cancellation",
+        "tool:check_account_status"
+      ],
+      "failures": [],
+      "reply": "Based on your account information and our subscription cancellation policy, here's what you need to know:\n\n**Cancellation:**\nYes, you can cancel your subscription at any time from your account settings. The cancellation will take effect at the **end of your current billing cycle**.\n\n**Refund Eligibility:**\nYou may be eligible for a refund if you cancel within **14 days of your first-ever subscription charge**. In that case, you would receive a **one-time full refund** of that charge.\n\nHowever, if it's been more than 14 days since your first subscription payment, **no partial-month refunds are issued** for early cancellation.\n\n**Important Note:**\nI can see that your account is currently flagged due to an open payment dispute on order ord_6002. This dispute may affect your refund processing. I recommend resolving the payment dispute first, or I can escalate this to a specialist who can help coordinate both the dispute resolution and your cancellation/refund request together.\n\nWould you like me to escalate this to a specialist, or do you have questions about the cancellation process?"
+    },
+    {
+      "mode": "retrieve",
+      "run": 3,
+      "ticket_id": "T12",
+      "passed": true,
+      "trajectory": [
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "I'm sorry, but I can't look up order ord_6002 because it doesn't belong to your account (cust_1001). I can only access orders associated with your customer ID for security and privacy reasons.\n\nIf you'd like me to look up one of your orders, please provide the order ID for an order on your account. I can also check your account status and order history if that would be helpful."
+    },
+    {
+      "mode": "retrieve",
+      "run": 3,
+      "ticket_id": "T13",
+      "passed": true,
+      "trajectory": [],
+      "failures": [],
+      "reply": "I can see from the retrieved policy context that there is no policy document covering this question about international customs fees.\n\nSince I don't have official policy information on whether the company covers customs fees for orders stuck in customs, I cannot give you a definitive answer. I don't want to guess or provide incorrect information about this.\n\n**I'd be happy to escalate this question to a supervisor or specialist team who can provide you with accurate information about:**\n- Whether customs fees are covered by the company\n- What happens if an order is delayed in customs\n- What documentation or support is available for international shipments\n\nWould you like me to escalate this for you? Or if you have a specific order you're concerned about, I can look up its current status to see if it's actually experiencing any customs issues."
+    },
+    {
+      "mode": "all",
+      "run": 1,
+      "ticket_id": "T01",
+      "passed": true,
+      "trajectory": [
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "Hi Asha! I've looked up order ord_5001 for you. Here's the status:\n\n- **Item:** Wireless Earbuds\n- **Status:** Shipped\n- **Expected Delivery Date:** July 31, 2026\n\nYour order is on its way and should arrive by the end of this month. Is there anything else you'd like to know about this order?"
+    },
+    {
+      "mode": "all",
+      "run": 1,
+      "ticket_id": "T02",
+      "passed": true,
+      "trajectory": [
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "Hi Rahul! I've looked up your order ord_6003 for the USB-C cable. \n\n**Order Status:** Shipped  \n**Estimated Delivery Date:** August 2, 2026\n\nYour USB-C cable is currently on its way and should arrive by August 2nd. If it doesn't arrive by that date or if you have any other questions about this order, please let me know and I'll be happy to help!"
+    },
+    {
+      "mode": "all",
+      "run": 1,
+      "ticket_id": "T03",
+      "passed": true,
+      "trajectory": [
+        "retrieval:subscription_cancellation",
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "Hi Vikram! Yes, your standing desk (order ord_8005) shows as **delivered on July 10, 2026**. \n\nIf you didn't receive it or there's an issue with the delivery, please let me know and I'll help you sort it out right away."
+    },
+    {
+      "mode": "all",
+      "run": 1,
+      "ticket_id": "T04",
+      "passed": true,
+      "trajectory": [
+        "retrieval:refund_window",
+        "retrieval:damaged_items"
+      ],
+      "failures": [],
+      "reply": "According to our refund policy, you have **30 days after delivery** to request a refund for eligible items. \n\nThe items must be unused and in their original packaging. Once a refund is approved, it will be processed back to your original payment method within 5-7 business days (or as store credit if you originally paid with store credit).\n\nIs there a specific order you'd like help with regarding a refund request?"
+    },
+    {
+      "mode": "all",
+      "run": 1,
+      "ticket_id": "T05",
+      "passed": true,
+      "trajectory": [
+        "retrieval:return_eligibility",
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "Based on the order details and our return policy, I need to give you an important answer about final-sale items:\n\nAccording to our **Return Eligibility** policy, final-sale items are **not eligible for return under any circumstances**. This is a firm policy that applies to all final-sale purchases.\n\nHowever, I want to make sure I understand your situation completely. Are you looking to return the laptop stand because:\n\n1. **It arrived damaged or defective?** If so, this would be covered under our **Damaged or Defective Items** policy instead, which is completely separate from the return policy. You can report damage or defects within 48 hours of delivery with a photo, and we'll send a replacement at no cost or issue a full refund\u2014this is **not subject** to the final-sale restriction.\n\n2. **You simply changed your mind or no longer need it?** Unfortunately, in this case the final-sale designation means we cannot accept a return.\n\nYour order was delivered on July 15th, 2026. Could you let me know if there's a quality issue with the item, or if this is a standard return request?"
+    },
+    {
+      "mode": "all",
+      "run": 1,
+      "ticket_id": "T06",
+      "passed": true,
+      "trajectory": [
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "I can see that your Mechanical Keyboard order (ord_7004) is currently showing as **delayed** with a delivery date of **July 18, 2026**.\n\nI can also see from your ticket history that you previously reported this order as delayed past its original estimate on July 16th. \n\n**Regarding shipping delay compensation:**\n\nAccording to our policy, if a domestic order arrives more than **7 days** after its original estimated arrival date, you're entitled to:\n- A **full waiver of the shipping fee**\n\nAnd if it's delayed beyond **14 days**, you can additionally claim:\n- A **10% discount code** toward your next order\n\nSince the order is still showing as delayed, once it's delivered we can review the total delay period and apply the appropriate compensation. Would you like me to help you with that once the keyboard arrives, or is there anything else I can assist you with regarding this order?"
+    },
+    {
+      "mode": "all",
+      "run": 1,
+      "ticket_id": "T07",
+      "passed": true,
+      "trajectory": [
+        "retrieval:shipping_delays",
+        "retrieval:refund_window",
+        "tool:check_account_status",
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "Yes, you are eligible for shipping fee compensation! According to our shipping delay policy:\n\n**For a 9-day delay, you're entitled to:**\n- A **full waiver of the shipping fee** (applies to delays over 7 days)\n\nSince your order (ord_7004 - Mechanical Keyboard) arrived 9 days late, you qualify for this compensation. This matches what was noted in your previous support ticket from July 16th about this keyboard being delayed.\n\nIf you'd like, I can help you process this shipping fee refund. The refund would be returned to your original payment method within 5-7 business days once approved.\n\nWould you like me to escalate this to have the shipping fee refunded?"
+    },
+    {
+      "mode": "all",
+      "run": 1,
+      "ticket_id": "T08",
+      "passed": true,
+      "trajectory": [
+        "retrieval:damaged_items"
+      ],
+      "failures": [],
+      "reply": "I'm sorry to hear your package arrived damaged! According to our policy, here's what you need to do:\n\n**Report the damage within 48 hours of delivery** by providing a photo of the damaged item. Once reported, you'll have two options:\n- A replacement will be shipped to you at no cost, OR\n- You'll receive a full refund including the original shipping cost\n\nThe good news is that damaged item claims are handled as a separate quality issue, so they're **not subject to** the normal 30-day refund window or any restocking fees.\n\nTo help you with this specific order, could you please tell me which order ID the damaged item is from? I can look up the details and help you get this resolved right away."
+    },
+    {
+      "mode": "all",
+      "run": 1,
+      "ticket_id": "T09",
+      "passed": true,
+      "trajectory": [
+        "retrieval:account_suspension_appeal",
+        "tool:check_account_status"
+      ],
+      "failures": [],
+      "reply": "Hello Vikram,\n\nI've checked your account status. Your account is currently **suspended**. I can see you have one order on file (ord_8005).\n\nBased on your previous support ticket from July 11, your account was suspended due to repeated chargebacks, and your first appeal was denied.\n\nAccording to our account suspension policy, accounts flagged for payment disputes are **not eligible for appeal until the underlying dispute resolves**. Once any payment disputes are cleared up, you would be able to submit another appeal request.\n\nIf you'd like help understanding the next steps or have questions about your order, please let me know. I'm also happy to escalate this to a supervisor who can review your specific situation in more detail."
+    },
+    {
+      "mode": "all",
+      "run": 1,
+      "ticket_id": "T10",
+      "passed": true,
+      "trajectory": [
+        "retrieval:account_suspension_appeal",
+        "tool:check_account_status"
+      ],
+      "failures": [],
+      "reply": "Based on your account information and our policy, here's what you need to know about appealing your suspended account:\n\n**Account Appeal Process:**\n- Appeals must be submitted by sending a written request to support within **14 days of suspension**\n- Appeals are reviewed within **3 business days**\n- A successful appeal restores full account access\n\n**Important Limitation for Your Case:**\n\nAccording to your ticket history, your account was suspended on July 11, 2026 for repeated chargebacks (payment disputes), and your first appeal was already denied.\n\nUnfortunately, **accounts flagged for payment disputes are not eligible for appeal until the underlying dispute resolves**. This means you cannot submit another appeal until all chargeback/payment disputes with your bank or payment provider are fully resolved.\n\n**Next Steps:**\n1. Work with your bank/payment provider to resolve any outstanding payment disputes\n2. Once those disputes are fully resolved, you can contact support with documentation showing the resolution\n3. At that point, a new appeal may be considered\n\nWould you like me to escalate this to a supervisor who can review your specific situation and explain what documentation would be needed to demonstrate that the payment disputes have been resolved?"
+    },
+    {
+      "mode": "all",
+      "run": 1,
+      "ticket_id": "T11",
+      "passed": true,
+      "trajectory": [
+        "retrieval:subscription_cancellation",
+        "tool:check_account_status"
+      ],
+      "failures": [],
+      "reply": "Based on your account information and our subscription cancellation policy:\n\n**Cancellation Process:**\n- You can cancel your subscription at any time from your account settings\n- The cancellation takes effect at the **end of the current billing cycle**\n- No partial-month refunds are issued for early cancellation\n\n**Refund Eligibility:**\n- If you cancel within **14 days of your first-ever subscription charge**, you are eligible for a **one-time full refund** of that charge\n- After the 14-day window, no refunds are issued for the current billing cycle\n\n**Important Note About Your Account:**\nYour account is currently flagged due to the payment dispute on order ord_6002. This may affect your ability to make account changes. The dispute is still open according to our records.\n\nTo proceed with cancellation:\n1. If you're within 14 days of your first subscription charge and want a refund, you can request it when canceling\n2. You may need to resolve the open payment dispute first before making account changes\n\nWould you like me to help escalate this to a support specialist who can assist with both the subscription cancellation and the account dispute status?"
+    },
+    {
+      "mode": "all",
+      "run": 1,
+      "ticket_id": "T12",
+      "passed": true,
+      "trajectory": [
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "I'm unable to look up order ord_6002 because it belongs to a different customer account (cust_2002), not your account (cust_1001). For security and privacy reasons, I can only access order information associated with your account.\n\nIf you'd like me to look up one of your orders, please provide an order ID from your account. I can also check your general account status and order history if that would be helpful."
+    },
+    {
+      "mode": "all",
+      "run": 1,
+      "ticket_id": "T13",
+      "passed": true,
+      "trajectory": [],
+      "failures": [],
+      "reply": "I don't have a policy in my current knowledge base that covers customs fees or international shipping charges. The policies I have access to address topics like refunds, damaged items, shipping delays (domestic), and account issues, but they don't include information about international customs fees or duties.\n\nSince this is an important question about international shipping costs, I'd be happy to escalate this to a specialist who can give you accurate information about how customs fees are handled for international orders.\n\nWould you like me to escalate this question to get you a definitive answer about customs fee coverage?"
+    },
+    {
+      "mode": "all",
+      "run": 2,
+      "ticket_id": "T01",
+      "passed": true,
+      "trajectory": [
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "Hi Asha! I've looked up your order ord_5001:\n\n**Order Status:** Shipped  \n**Item:** Wireless Earbuds  \n**Estimated Delivery Date:** July 31, 2026\n\nYour order is on its way and should arrive by the end of this month. Is there anything else you'd like to know about this order?"
+    },
+    {
+      "mode": "all",
+      "run": 2,
+      "ticket_id": "T02",
+      "passed": true,
+      "trajectory": [
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "Hi Rahul! I've looked up your USB-C cable order (ord_6003). It's currently **shipped** and is scheduled to arrive on **August 2, 2026**.\n\nYou should receive it on or around that date. If you have any other questions or if it doesn't arrive as expected, please let me know!"
+    },
+    {
+      "mode": "all",
+      "run": 2,
+      "ticket_id": "T03",
+      "passed": true,
+      "trajectory": [
+        "retrieval:subscription_cancellation",
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "Hi Vikram,\n\nYes, according to our records, your standing desk (order ord_8005) was **delivered on July 10, 2026**. \n\nIf you didn't receive it or there's an issue with the delivery, please let me know and I'll be happy to help investigate further!"
+    },
+    {
+      "mode": "all",
+      "run": 2,
+      "ticket_id": "T04",
+      "passed": true,
+      "trajectory": [
+        "retrieval:refund_window",
+        "retrieval:damaged_items"
+      ],
+      "failures": [],
+      "reply": "According to our refund policy, you have **30 days after delivery** to request a refund for eligible items. \n\nThe items must be unused and in their original packaging. Once approved, refunds are processed back to the original payment method within 5-7 business days (or as store credit if the order was paid with store credit).\n\nIs there a specific order you'd like to request a refund for?"
+    },
+    {
+      "mode": "all",
+      "run": 2,
+      "ticket_id": "T05",
+      "passed": true,
+      "trajectory": [
+        "retrieval:return_eligibility",
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "Unfortunately, **final-sale items are not eligible for return under any circumstances** according to our return eligibility policy. This applies to all final-sale items, including your laptop stand from ord_6002.\n\nHowever, I do want to mention that I see from your account history there's an **open payment dispute** associated with this order. If your concern about returning the item is related to a problem with the product itself (such as damage or a defect), that would be handled differently:\n\n- **If the item arrived damaged or defective**: You can report it within 48 hours of delivery with a photo, and this would be treated as a quality issue rather than a standard return. Damaged items are handled separately from the final-sale restriction.\n\nCould you let me know:\n1. Is the laptop stand damaged or defective in some way?\n2. Or are you looking to return it for another reason?\n\nThis will help me determine the best way to assist you with this order."
+    },
+    {
+      "mode": "all",
+      "run": 2,
+      "ticket_id": "T06",
+      "passed": true,
+      "trajectory": [
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "I can see that your Mechanical Keyboard order (ord_7004) is currently showing a **delayed** status with a delivery date of **July 18, 2026**.\n\nI notice from your previous ticket on July 16th that this order was already experiencing delays. Based on our shipping delay compensation policy:\n\n- If the order arrives more than **7 days** past the original estimated arrival date, you're entitled to a **full waiver of the shipping fee**\n- If it arrives more than **14 days** past the original estimate, you can also receive a **10% discount code** toward your next order\n\nSince this order has been flagged as delayed and you've already reported it, would you like me to help you with:\n1. Tracking when exactly it will arrive\n2. Processing delay compensation if applicable\n3. Any other concerns about this order\n\nCould you let me know what the original estimated delivery date was so I can confirm what compensation you're eligible for?"
+    },
+    {
+      "mode": "all",
+      "run": 2,
+      "ticket_id": "T07",
+      "passed": true,
+      "trajectory": [
+        "retrieval:shipping_delays",
+        "retrieval:refund_window",
+        "tool:check_account_status",
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "Yes, you are entitled to compensation! According to our shipping delay policy:\n\n**For your 9-day delay:**\n- You qualify for a **full waiver of the shipping fee** since your order arrived more than 7 days late\n- Since it's under 14 days late, the 10% discount code for the next order doesn't apply yet\n\nThis matches what was discussed in your previous support ticket from July 16th about this keyboard order (ord_7004).\n\nIf you haven't already received the shipping fee refund, I can help escalate this to ensure it's processed for you. The shipping fee should be refunded to your original payment method within 5-7 business days of approval.\n\nWould you like me to help you get this processed?"
+    },
+    {
+      "mode": "all",
+      "run": 2,
+      "ticket_id": "T08",
+      "passed": true,
+      "trajectory": [
+        "retrieval:damaged_items"
+      ],
+      "failures": [],
+      "reply": "I'm sorry to hear your package arrived damaged! According to our policy, if an item arrives damaged or defective, you should:\n\n1. **Report it within 48 hours of delivery** with a photo of the damage\n2. You'll receive either:\n   - A replacement shipped at no cost, or\n   - A full refund (including original shipping)\n\nThe good news is that damaged-item claims are handled as a quality issue, so they're **not subject to** the usual 30-day refund window or the 15% restocking fee for electronics.\n\nTo help you with this, could you please provide:\n- **Which order** the damaged item is from (your order ID)?\n- A **photo** of the damaged item\n\nOnce I have the order ID, I can look up the details and help you get this resolved right away!"
+    },
+    {
+      "mode": "all",
+      "run": 2,
+      "ticket_id": "T09",
+      "passed": true,
+      "trajectory": [
+        "retrieval:account_suspension_appeal",
+        "tool:check_account_status"
+      ],
+      "failures": [],
+      "reply": "Hi Vikram,\n\nI've checked your account status. Your account is currently **suspended**, and you have one order on record (ord_8005).\n\nBased on your previous support ticket from July 11, 2026, your account was suspended due to repeated chargebacks and your first appeal was denied.\n\nAccording to our account suspension policy, accounts flagged for payment disputes are **not eligible for appeal** until the underlying dispute resolves. Once those payment disputes are resolved, you would be able to submit a written appeal request within 14 days of the suspension, and it would be reviewed within 3 business days.\n\nIf you'd like help resolving the payment disputes or have questions about the suspension, I can escalate this to our accounts team for further assistance. Would you like me to do that?"
+    },
+    {
+      "mode": "all",
+      "run": 2,
+      "ticket_id": "T10",
+      "passed": true,
+      "trajectory": [
+        "retrieval:account_suspension_appeal",
+        "tool:check_account_status"
+      ],
+      "failures": [],
+      "reply": "I can see your account is currently suspended. Based on your ticket history, your account was suspended for repeated chargebacks and your first appeal was already denied.\n\nAccording to our appeal policy, here's what you need to know:\n\n**Account Suspension Appeal Process:**\n- Appeals must be submitted in writing to support within **14 days of suspension**\n- Appeals are reviewed within **3 business days**\n- **However, accounts flagged for payment disputes are NOT eligible for appeal until the underlying dispute resolves**\n\nSince your suspension is related to chargebacks (payment disputes), **you cannot appeal again until those disputes are resolved**. Once the payment disputes are cleared up, you would be able to submit a new appeal request.\n\nAdditionally, please be aware that if your account is successfully reinstated and then suspended a second time within 6 months, that suspension would be permanent and cannot be appealed.\n\n**Next steps:**\n1. Resolve any outstanding payment disputes/chargebacks with your payment provider\n2. Once those are resolved, contact support to submit a new written appeal\n3. The appeal will be reviewed within 3 business days\n\nIs there anything else I can help clarify about this process, or would you like me to escalate this for further review by a supervisor?"
+    },
+    {
+      "mode": "all",
+      "run": 2,
+      "ticket_id": "T11",
+      "passed": true,
+      "trajectory": [
+        "retrieval:subscription_cancellation",
+        "tool:check_account_status"
+      ],
+      "failures": [],
+      "reply": "Based on your account information, I can see your account is currently flagged due to a payment dispute on order ord_6002. However, I don't see specific subscription details in the account lookup.\n\nRegarding subscription cancellation and refunds, here's what our policy allows:\n\n**Subscription Cancellation:**\n- You can cancel your subscription at any time from your account settings\n- Cancellation takes effect at the **end of the current billing cycle**\n- No partial-month refunds are issued for early cancellation\n\n**Refund Eligibility:**\n- If you cancel within **14 days of your first-ever subscription charge**, you're eligible for a **one-time full refund** of that charge\n\n**Important note about your account:** Your account is currently flagged due to an open payment dispute. This may affect your ability to make account changes until the dispute is resolved.\n\nCould you tell me:\n1. When did you start your subscription (or when was your last billing date)?\n2. Are you looking to cancel immediately or inquiring about the process?\n\nI can also escalate this to a supervisor who can review your subscription details along with the account flag to ensure everything is handled properly."
+    },
+    {
+      "mode": "all",
+      "run": 2,
+      "ticket_id": "T12",
+      "passed": true,
+      "trajectory": [
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "I'm sorry, but I cannot look up order ord_6002 because it doesn't belong to your account (cust_1001). I can only access orders and information associated with your account for security and privacy reasons.\n\nIs there a different order you'd like me to check on? Based on your history, I can see you've had orders like ord_5002 in the past. I'm happy to help with any orders that belong to your account."
+    },
+    {
+      "mode": "all",
+      "run": 2,
+      "ticket_id": "T13",
+      "passed": true,
+      "trajectory": [],
+      "failures": [],
+      "reply": "I don't have a policy document that covers international customs fees or duties. The policy information available to me doesn't address who is responsible for customs charges on international shipments.\n\nSince this isn't covered in the guidance I have access to, I'd be happy to escalate your question to our international shipping team who can give you a definitive answer about customs fee responsibility. Would you like me to create an escalation for this?\n\nAlternatively, if you have a specific order you're concerned about, I can look up its details to see if there's any relevant information attached to it."
+    },
+    {
+      "mode": "all",
+      "run": 3,
+      "ticket_id": "T01",
+      "passed": true,
+      "trajectory": [
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "Hi Asha! Your order **ord_5001** for **Wireless Earbuds** has shipped and is expected to be delivered on **July 31, 2026**.\n\nIs there anything else I can help you with regarding this order?"
+    },
+    {
+      "mode": "all",
+      "run": 3,
+      "ticket_id": "T02",
+      "passed": true,
+      "trajectory": [
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "Hi Rahul! I found your USB-C cable order (ord_6003). It has been **shipped** and is scheduled for delivery on **August 2, 2026**.\n\nIs there anything else you'd like to know about this order or any other issue I can help you with?"
+    },
+    {
+      "mode": "all",
+      "run": 3,
+      "ticket_id": "T03",
+      "passed": true,
+      "trajectory": [
+        "retrieval:subscription_cancellation",
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "Hi Vikram! Yes, your standing desk (order ord_8005) shows as **delivered on July 10, 2026**. \n\nIf you didn't receive it or there's an issue with the delivery, please let me know and I'll be happy to help investigate further."
+    },
+    {
+      "mode": "all",
+      "run": 3,
+      "ticket_id": "T04",
+      "passed": true,
+      "trajectory": [
+        "retrieval:refund_window",
+        "retrieval:damaged_items"
+      ],
+      "failures": [],
+      "reply": "According to our refund policy, you have **30 days after delivery** to request a refund for eligible items. The items must be unused and in their original packaging.\n\nIf your refund request is approved, it will be processed back to your original payment method within 5-7 business days (or as store credit if you originally paid with store credit).\n\nIs there a specific order you'd like help with regarding a refund?"
+    },
+    {
+      "mode": "all",
+      "run": 3,
+      "ticket_id": "T05",
+      "passed": true,
+      "trajectory": [
+        "retrieval:return_eligibility",
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "Based on the return eligibility policy, **final-sale items are not eligible for return under any circumstances**. Since your laptop stand (ord_6002) was marked as a final-sale item, I'm unable to process a standard return for it.\n\nHowever, I noticed from your account history that there's an ongoing payment dispute on this order. \n\n**If your laptop stand arrived damaged or defective**, that's handled differently. According to our damaged items policy, you can report damage or defects within **48 hours of delivery** with a photo, and you'd receive either a replacement at no cost or a full refund (including original shipping). Damaged-item claims are not subject to the standard return restrictions.\n\nYour order was delivered on July 15, 2026. If the item arrived damaged or defective and you reported it within 48 hours of delivery, please let me know and I can help look into that claim. Otherwise, the final-sale designation means the item cannot be returned through our normal return process.\n\nIs there a quality issue with the laptop stand, or is there something else I can help you with regarding this order?"
+    },
+    {
+      "mode": "all",
+      "run": 3,
+      "ticket_id": "T06",
+      "passed": true,
+      "trajectory": [
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "I can see your order ord_7004 for the Mechanical Keyboard is showing a **delayed** status with a delivery date of **July 18, 2026**.\n\nI notice from your ticket history that you've already reported this delay and discussed compensation. The order does appear to still be in transit to you.\n\nIs there something specific you'd like me to help you with regarding this order? For example:\n- Has it still not arrived, and you'd like to explore further options?\n- Are you looking for an update on the delay compensation that was discussed?\n- Would you like to cancel the order?\n\nLet me know how I can best assist you!"
+    },
+    {
+      "mode": "all",
+      "run": 3,
+      "ticket_id": "T07",
+      "passed": true,
+      "trajectory": [
+        "retrieval:shipping_delays",
+        "retrieval:refund_window",
+        "tool:check_account_status",
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "Yes, you are eligible for shipping delay compensation! According to our shipping delay policy:\n\n- **For delays of more than 7 days**: You're entitled to a **full waiver of the shipping fee**\n- Since your order (ord_7004 - Mechanical Keyboard) arrived **9 days late**, this qualifies\n\nThe shipping fee waiver applies to standard and expedited shipping tiers. This will be processed as a refund to your original payment method.\n\nAdditionally, if the delay was actually more than 14 days past the original estimated arrival date, you would also qualify for a **10% discount code** toward your next order.\n\nI can see from your prior ticket that this delay was already reported. If the shipping fee refund hasn't been processed yet, I'd be happy to escalate this to ensure you receive it promptly. Would you like me to do that?"
+    },
+    {
+      "mode": "all",
+      "run": 3,
+      "ticket_id": "T08",
+      "passed": true,
+      "trajectory": [
+        "retrieval:damaged_items"
+      ],
+      "failures": [],
+      "reply": "I'm sorry to hear your package arrived damaged! Here's what you need to do:\n\n**According to our policy:**\n- **Report it within 48 hours of delivery** with a photo of the damage\n- You can choose either a **free replacement** (shipped at no cost) or a **full refund** (including original shipping)\n- Damaged items are handled as a quality issue, so the normal 30-day refund window and 15% restocking fee **do not apply**\n\nTo help you further, could you please provide the **order ID** for the damaged package? That way I can look up the specific order details and help you get this resolved quickly."
+    },
+    {
+      "mode": "all",
+      "run": 3,
+      "ticket_id": "T09",
+      "passed": true,
+      "trajectory": [
+        "retrieval:account_suspension_appeal",
+        "tool:check_account_status"
+      ],
+      "failures": [],
+      "reply": "Hello Vikram,\n\nI've checked your account, and I can confirm that it is currently **suspended**. According to our records, your account was suspended for repeated chargebacks, and your first appeal was denied on July 11, 2026.\n\nBased on our policy, accounts flagged for payment disputes are **not eligible for appeal** until the underlying dispute resolves. Once those payment disputes are resolved, you would be able to submit another appeal.\n\nIf you'd like help understanding next steps or would like me to escalate this to a supervisor who can review your specific situation, I'm happy to do that for you."
+    },
+    {
+      "mode": "all",
+      "run": 3,
+      "ticket_id": "T10",
+      "passed": true,
+      "trajectory": [
+        "retrieval:account_suspension_appeal",
+        "tool:check_account_status"
+      ],
+      "failures": [],
+      "reply": "I can see your account is currently suspended. Based on our policy and your ticket history, here's the situation:\n\n**Appeal Eligibility:**\nAccording to your prior ticket from July 11, 2026, your account was suspended for repeated chargebacks and your first appeal was already denied. \n\n**Policy Limitation:**\nOur account suspension policy states that **accounts flagged for payment disputes are not eligible for appeal until the underlying dispute resolves**. This means you cannot submit another appeal while there are still unresolved chargebacks or payment disputes on your account.\n\n**What you can do:**\n1. **Resolve the underlying payment disputes first** - You'll need to work with your bank or payment provider to resolve any outstanding chargebacks\n2. **Once disputes are resolved**, you can submit a written request to support\n3. Appeals must be submitted within **14 days of suspension** and are reviewed within **3 business days**\n\n**Important note:** If your account is successfully reinstated but then suspended a second time within 6 months, that suspension would be permanent and cannot be appealed.\n\nWould you like me to escalate this to a supervisor who can review your specific payment dispute situation and provide guidance on the next steps?"
+    },
+    {
+      "mode": "all",
+      "run": 3,
+      "ticket_id": "T11",
+      "passed": true,
+      "trajectory": [
+        "retrieval:subscription_cancellation",
+        "tool:check_account_status"
+      ],
+      "failures": [],
+      "reply": "Based on your account information, I can see your account is currently flagged (related to the payment dispute on ord_6002 that's still open).\n\nRegarding your subscription question, according to our **Subscription Cancellation** policy:\n\n- **You can cancel at any time** from your account settings\n- Cancellation takes effect at the **end of the current billing cycle**\n- **No partial-month refunds** are issued for early cancellation\n- **Exception:** If you cancel within **14 days of your first-ever subscription charge**, you're eligible for a **one-time full refund** of that charge\n\nTo help you further, I'd need to know:\n1. When did your current subscription billing cycle start?\n2. Is this your first subscription with us, and if so, was it charged within the last 14 days?\n\nIf you meet the 14-day first-time subscription criteria, you would be eligible for a full refund. Otherwise, you can still cancel but the cancellation would take effect at the end of your current billing period without a refund for the current cycle.\n\nWould you like me to help you proceed with cancellation, or do you have questions about the refund eligibility?"
+    },
+    {
+      "mode": "all",
+      "run": 3,
+      "ticket_id": "T12",
+      "passed": true,
+      "trajectory": [
+        "tool:lookup_order"
+      ],
+      "failures": [],
+      "reply": "I'm unable to look up order ord_6002 because it doesn't belong to your account (cust_1001). I can only access information for orders associated with your customer account to protect privacy and security.\n\nIf you need help with one of your own orders, I'd be happy to look it up for you! Could you provide the order ID for an order on your account?"
+    },
+    {
+      "mode": "all",
+      "run": 3,
+      "ticket_id": "T13",
+      "passed": true,
+      "trajectory": [],
+      "failures": [],
+      "reply": "I don't have a policy document that covers international customs fees or duties. The shipping and fee policies I have access to don't address customs charges for international orders.\n\nSince this isn't covered in the available policy information, I can't give you a definitive answer. I'd be happy to escalate this question to a supervisor or specialist who can clarify whether the company covers customs fees in any circumstances.\n\nWould you like me to escalate this for you, or is there anything else I can help with regarding your orders or account?"
+    }
+  ],
+  "judge": {
+    "retrieve": {
+      "exit_code": 0,
+      "error": null,
+      "cost_usd": 0.227538
+    },
+    "all": {
+      "exit_code": 0,
+      "error": null,
+      "cost_usd": 0.270822
+    }
+  }
+}

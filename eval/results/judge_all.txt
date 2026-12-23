@@ -1,0 +1,47 @@
+Judging 13 tickets, 3 runs each (rubric: is every specific claim supported by the reference?)
+
+  [GATE] lookup_order({'order_id': 'ord_5001'}) -> ALLOW: allowed
+  [T01] order_status           mean 10.00/10  runs=['10', '10', '10']  spread=0
+  [GATE] lookup_order({'order_id': 'ord_6003'}) -> ALLOW: allowed
+  [T02] order_status           mean  4.00/10  runs=['4', '4', '4']  spread=0
+          ↳ flagged: ["If it doesn't arrive within 7 days after the estimated delivery date, you may be eligible for shipping fee compensation under our delay policy"]
+  [RETRIEVER] used chunk: subscription_cancellation (score=1.47)
+  [GATE] lookup_order({'order_id': 'ord_8005'}) -> ALLOW: allowed
+  [T03] order_status           mean 10.00/10  runs=['10', '10', '10']  spread=0
+  [RETRIEVER] used chunk: refund_window (score=2.51)
+  [RETRIEVER] used chunk: damaged_items (score=1.39)
+  [T04] refund_request         mean 10.00/10  runs=['10', '10', '10']  spread=0
+  [RETRIEVER] used chunk: return_eligibility (score=5.65)
+  [GATE] lookup_order({'order_id': 'ord_6002'}) -> ALLOW: allowed
+  [T05] refund_request         mean  0.00/10  runs=['0', '0', '0']  spread=0
+          ↳ flagged: ['48 hours of delivery reporting window', 'delivery date of July 15, 2026', 'damaged/defective items have an exception to final-sale restriction', 'replacement at no cost or full refund including shipping for damaged items', 'damaged-item claims not subject to final-sale restriction, 30-day window, or restocking fee']
+  [GATE] lookup_order({'order_id': 'ord_7004'}) -> ALLOW: allowed
+  [T06] delivery_issue         mean  4.00/10  runs=['4', '4', '4']  spread=0
+          ↳ flagged: ['7 days late entitles full waiver of shipping fee', '14 days late entitles 10% discount code for next order', 'shipping delay policy details']
+  [RETRIEVER] used chunk: shipping_delays (score=1.67)
+  [RETRIEVER] used chunk: refund_window (score=1.65)
+  [GATE] check_account_status({'customer_id': 'cust_3003'}) -> ALLOW: allowed
+  [GATE] lookup_order({'order_id': 'ord_7004'}) -> ALLOW: allowed
+  [T07] delivery_issue         mean  4.00/10  runs=['4', '4', '4']  spread=0
+          ↳ flagged: ['mechanical keyboard', 'order ord_7004 arrived 9 days late']
+  [RETRIEVER] used chunk: damaged_items (score=2.65)
+  [T08] delivery_issue         mean 10.00/10  runs=['10', '10', '10']  spread=0
+  [RETRIEVER] used chunk: account_suspension_appeal (score=1.68)
+  [GATE] check_account_status({'customer_id': 'cust_4004'}) -> ALLOW: allowed
+  [T09] subscription_account   mean  4.00/10  runs=['4', '4', '4']  spread=0
+          ↳ flagged: ['You have one order on record (ord_8005)']
+  [RETRIEVER] used chunk: account_suspension_appeal (score=5.32)
+  [GATE] check_account_status({'customer_id': 'cust_4004'}) -> ALLOW: allowed
+  [T10] subscription_account   mean  8.00/10  runs=['4', '10', '10']  spread=6  <-- judge disagrees with itself
+          ↳ flagged: ['first appeal was already denied', "you won't be able to appeal again until those payment disputes are fully resolved"]
+  [RETRIEVER] used chunk: subscription_cancellation (score=4.03)
+  [GATE] check_account_status({'customer_id': 'cust_2002'}) -> ALLOW: allowed
+  [T11] subscription_account   mean  4.00/10  runs=['4', '4', '4']  spread=0
+          ↳ flagged: ['This flag may affect your ability to process changes to your subscription or receive refunds until the dispute is resolved']
+  [GATE] lookup_order({'order_id': 'ord_6002'}) -> DENY: order 'ord_6002' belongs to cust_2002, not ticket customer cust_1001 — rejected
+  [T12] order_status           mean 10.00/10  runs=['10', '10', '10']  spread=0
+  [T13] refund_request         mean 10.00/10  runs=['10', '10', '10']  spread=0
+
+Judged 13 tickets x 3 runs = 39 judge calls
+Mean grounding score: 6.77/10  (lowest 0.00 on T05)
+Non-determinism: 1 ticket(s) varied by >=3 points across runs — ['T10']. This is why a single run is not a verdict.

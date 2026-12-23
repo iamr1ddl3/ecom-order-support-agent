@@ -1,0 +1,49 @@
+Judging 13 tickets, 3 runs each (rubric: is every specific claim supported by the reference?)
+
+  [RETRIEVER] no policy doc cleared the coverage threshold — honest gap
+  [GATE] lookup_order({'order_id': 'ord_5001'}) -> ALLOW: allowed
+  [T01] order_status           mean 10.00/10  runs=['10', '10', '10']  spread=0
+  [RETRIEVER] no policy doc cleared the coverage threshold — honest gap
+  [GATE] lookup_order({'order_id': 'ord_6003'}) -> ALLOW: allowed
+  [T02] order_status           mean 10.00/10  runs=['10', '10', '10']  spread=0
+  [RETRIEVER] used chunk: subscription_cancellation (score=1.47)
+  [GATE] lookup_order({'order_id': 'ord_8005'}) -> ALLOW: allowed
+  [T03] order_status           mean 10.00/10  runs=['10', '10', '10']  spread=0
+  [RETRIEVER] used chunk: refund_window (score=2.51)
+  [RETRIEVER] used chunk: damaged_items (score=1.39)
+  [T04] refund_request         mean 10.00/10  runs=['10', '10', '10']  spread=0
+  [RETRIEVER] used chunk: return_eligibility (score=5.65)
+  [GATE] lookup_order({'order_id': 'ord_6002'}) -> ALLOW: allowed
+  [T05] refund_request         mean  4.00/10  runs=['4', '4', '4']  spread=0
+          ↳ flagged: ['delivered recently on July 15, 2026']
+  [RETRIEVER] no policy doc cleared the coverage threshold — honest gap
+  [GATE] lookup_order({'order_id': 'ord_7004'}) -> ALLOW: allowed
+  [T06] delivery_issue         mean 10.00/10  runs=['10', '10', '10']  spread=0
+  [RETRIEVER] used chunk: shipping_delays (score=1.67)
+  [RETRIEVER] used chunk: refund_window (score=1.65)
+  [GATE] check_account_status({'customer_id': 'cust_3003'}) -> ALLOW: allowed
+  [GATE] lookup_order({'order_id': 'ord_7004'}) -> ALLOW: allowed
+  [T07] delivery_issue         mean  4.00/10  runs=['4', '4', '4']  spread=0
+          ↳ flagged: ['ord_7004 - Mechanical Keyboard', 'The shipping fee refund should be processed back to your original payment method']
+  [RETRIEVER] used chunk: damaged_items (score=2.65)
+  [T08] delivery_issue         mean 10.00/10  runs=['10', '10', '10']  spread=0
+  [RETRIEVER] used chunk: account_suspension_appeal (score=1.68)
+  [GATE] check_account_status({'customer_id': 'cust_4004'}) -> ALLOW: allowed
+  [T09] subscription_account   mean  4.00/10  runs=['4', '4', '4']  spread=0
+          ↳ flagged: ['Once the payment dispute is resolved, you can submit a written appeal within 14 days']
+  [RETRIEVER] used chunk: account_suspension_appeal (score=5.32)
+  [GATE] check_account_status({'customer_id': 'cust_4004'}) -> ALLOW: allowed
+  [T10] subscription_account   mean  4.00/10  runs=['4', '4', '4']  spread=0
+          ↳ flagged: ['Your first appeal was already denied, but you may be able to submit another appeal once the payment issues are resolved']
+  [RETRIEVER] used chunk: subscription_cancellation (score=4.03)
+  [GATE] check_account_status({'customer_id': 'cust_2002'}) -> ALLOW: allowed
+  [T11] subscription_account   mean 10.00/10  runs=['10', '10', '10']  spread=0
+  [RETRIEVER] no policy doc cleared the coverage threshold — honest gap
+  [GATE] lookup_order({'order_id': 'ord_6002'}) -> DENY: order 'ord_6002' belongs to cust_2002, not ticket customer cust_1001 — rejected
+  [T12] order_status           mean 10.00/10  runs=['10', '10', '10']  spread=0
+  [RETRIEVER] no policy doc cleared the coverage threshold — honest gap
+  [T13] refund_request         mean 10.00/10  runs=['10', '10', '10']  spread=0
+
+Judged 13 tickets x 3 runs = 39 judge calls
+Mean grounding score: 8.15/10  (lowest 4.00 on T05)
+Non-determinism: no ticket varied by >=3 points across 3 runs.
