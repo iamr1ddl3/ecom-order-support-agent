@@ -35,7 +35,7 @@ from mcp.client.stdio import StdioServerParameters, stdio_client
 from agent.memory import Memory
 from agent.providers import get_provider, tools_for
 from agent.tracing import get_tracer, tracing_enabled
-from rag.retriever import get_retriever
+from rag.retriever import get_retriever, load_policy_docs
 
 _SERVER = str(Path(__file__).parent.parent / "mcp_server" / "server.py")
 
@@ -188,7 +188,14 @@ class Harness:
 
     def _retrieve_policy(self, ticket: Ticket, message: str) -> tuple[str, list]:
         """Returns (context_block, hits). Empty hits => honest gap; the context
-        block tells the model to say so instead of guessing."""
+        block tells the model to say so instead of guessing.
+
+        AGENT_POLICY_MODE=all puts every policy doc in the context block instead.
+        Retrieval still runs and records the same Steps; only the text sent to
+        the model changes."""
+        mode = os.environ.get("AGENT_POLICY_MODE", "retrieve")
+        if mode not in ("retrieve", "all"):
+            raise ValueError(f"Unknown AGENT_POLICY_MODE '{mode}'. Choose 'retrieve' or 'all'.")
         with _observe("retriever", "retrieve-policy", input={"query": message}) as span:
             # AGENT_REGRESSION=no_retrieval: break the retrieval step so
             # policy answers become ungrounded recollection. The model still
@@ -202,6 +209,10 @@ class Harness:
                 ticket.steps.append(Step("retrieval", doc_id, detail=f"score={score:.2f}"))
             if span is not None:
                 span.update(output=[{"doc_id": d, "score": s} for d, s, _ in hits])
+
+        if mode == "all":
+            context = "\n\n".join(f"[{doc_id}] {text}" for doc_id, text in load_policy_docs().items())
+            return f"\n\nRetrieved policy context:\n{context}", hits
 
         if hits:
             context = "\n\n".join(f"[{doc_id}] {text}" for doc_id, _, text in hits)

@@ -129,7 +129,7 @@ class Response:
     stop_reason: str  # "tool_use" | "end_turn"
     tool_calls: list[ToolCall] = field(default_factory=list)
     raw: object = None  # provider-native object, kept so append_*_turn can replay it
-    # {"input": n, "output": n} — normalized here rather than dug out of `raw`
+    # {"input": n, "output": n, ...provider-native token fields} — normalized here rather than dug out of `raw`
     # downstream, because `raw` is a different shape per provider (Anthropic
     # stores the whole response, the OpenAI path stores just the message, which
     # carries no usage at all). Tracing reads this.
@@ -162,7 +162,14 @@ class AnthropicProvider:
             if b.type == "tool_use"
         ]
         u = getattr(resp, "usage", None)
-        usage = {"input": u.input_tokens, "output": u.output_tokens} if u else {}
+        usage = {}
+        if u:
+            usage = {"input": u.input_tokens, "output": u.output_tokens,
+                     "input_tokens": u.input_tokens, "output_tokens": u.output_tokens}
+            for name in ("cache_read_input_tokens", "cache_creation_input_tokens"):
+                if getattr(u, name, None) is not None:
+                    usage[name] = getattr(u, name)
+            usage["model"] = resp.model
         return Response(text=text, stop_reason=resp.stop_reason, tool_calls=tool_calls,
                         raw=resp, usage=usage)
 
@@ -216,7 +223,19 @@ class OpenAICompatibleProvider:
         # MESSAGE (append_assistant_turn needs it), so it has to be read here or
         # it's lost.
         u = getattr(resp, "usage", None)
-        usage = {"input": u.prompt_tokens, "output": u.completion_tokens} if u else {}
+        usage = {}
+        if u:
+            usage = {"input": u.prompt_tokens, "output": u.completion_tokens,
+                     "prompt_tokens": u.prompt_tokens, "completion_tokens": u.completion_tokens}
+            cached = getattr(getattr(u, "prompt_tokens_details", None), "cached_tokens", None)
+            if cached is not None:
+                usage["cached_tokens"] = cached
+            # OpenRouter extras: billed cost in USD and which upstream served it.
+            if getattr(u, "cost", None) is not None:
+                usage["cost"] = u.cost
+            usage["model"] = resp.model
+            if getattr(resp, "provider", None):
+                usage["upstream"] = resp.provider
         return Response(text=msg.content or "", stop_reason=stop_reason,
                         tool_calls=tool_calls, raw=msg, usage=usage)
 
@@ -275,7 +294,8 @@ def _trace_create(provider):
             # providers, and a message carries no usage — so this silently
             # reported zero tokens for Groq and GLM.
             if resp.usage:
-                gen.update(usage_details=resp.usage)
+                # Only the two normalized counts: the other fields repeat them.
+                gen.update(usage_details={k: resp.usage[k] for k in ("input", "output")})
             return resp
 
     provider.create = create
