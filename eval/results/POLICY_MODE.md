@@ -62,6 +62,8 @@ Total cost reported by the provider (suite and judge): $1.2734.
 ## Limits
 
 - 13 tickets, 6 short policy docs, one model, 3 runs.
+- The saving depends on how many docs retrieval returned, and tickets that retrieved nothing raise the average. 0 docs: 5 tickets (T01, T02, T06, T12, T13), 40.1% fewer first-call input tokens; 1 doc: 6 tickets (T03, T05, T08, T09, T10, T11), 34.2% fewer first-call input tokens; 2 docs: 2 tickets (T04, T07), 28.0% fewer first-call input tokens.
+- On-demand missed a relevant policy on T06 (a late order). Nothing was retrieved, so the model never saw `shipping_delays.md`, and none of its 3 replies gave the compensation terms. In `all` mode, 2 of 3 replies did. T06 still passed in both modes because it only checks the order lookup, so equal pass rates do not show equal answer quality.
 - Retrieval steps come from the retriever, which runs the same way in both modes. The trajectory eval therefore cannot show whether an answer used the policy text correctly; only tool behaviour can change its result. Replies are saved in `policy_mode_results.json`.
 - `eval/judge.py` builds its reference from the ticket's doc and the retrieved docs only. In `all` mode, a correct claim taken from another doc can be marked unsupported, which biases against `all`.
 - The judge runs the agent once per ticket per mode, separately from the 3 suite runs.

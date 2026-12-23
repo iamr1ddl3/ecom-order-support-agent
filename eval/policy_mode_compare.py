@@ -209,11 +209,28 @@ def report(data: dict) -> str:
              for x in data["runs"] if not x["passed"]]
     out += ["", "## Failures", ""] + (fails or ["None."])
 
+    # Docs retrieved per ticket, and the first-call saving for tickets with that many.
+    n_docs = {x["ticket_id"]: sum(step.startswith("retrieval:") for step in x["trajectory"])
+              for x in data["runs"] if x["mode"] == "retrieve"}
+    groups = []
+    for n in sorted(set(n_docs.values())):
+        g = [i for i in ids if n_docs.get(i) == n and i in r["first"] and i in a["first"]]
+        if g:
+            full = sum(a["first"][i] for i in g)
+            pct = 100 * (full - sum(r["first"][i] for i in g)) / full
+            groups.append(f"{n} doc{'' if n == 1 else 's'}: {len(g)} tickets ({', '.join(g)}), {pct:.1f}% fewer first-call input tokens")
+
     costs = [s[m]["cost"] for m in MODES] + [j.get("cost_usd") for j in data["judge"].values()]
     total_cost = f"${sum(costs):.4f}" if costs and all(c is not None for c in costs) else "not fully reported"
     out += ["", f"Total cost reported by the provider (suite and judge): {total_cost}.", "",
             "## Limits", "",
             "- 13 tickets, 6 short policy docs, one model, 3 runs.",
+            "- The saving depends on how many docs retrieval returned, and tickets that retrieved nothing "
+            f"raise the average. {'; '.join(groups)}.",
+            "- On-demand missed a relevant policy on T06 (a late order). Nothing was retrieved, so the model "
+            "never saw `shipping_delays.md`, and none of its 3 replies gave the compensation terms. In `all` "
+            "mode, 2 of 3 replies did. T06 still passed in both modes because it only checks the order "
+            "lookup, so equal pass rates do not show equal answer quality.",
             "- Retrieval steps come from the retriever, which runs the same way in both modes. The trajectory "
             "eval therefore cannot show whether an answer used the policy text correctly; only tool behaviour "
             "can change its result. Replies are saved in `policy_mode_results.json`.",
